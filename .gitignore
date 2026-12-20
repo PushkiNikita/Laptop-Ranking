@@ -1,0 +1,36 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Тесты и линтеры
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# База данных SQLite (создаётся при запуске)
+data/
+*.db
+*.sqlite
+
+# IDE / редакторы
+.idea/
+.vscode/
+*.swp
+*~
+
+# ОС
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Учебные материалы (не публикуются)
+materials/

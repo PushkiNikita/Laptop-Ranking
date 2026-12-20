@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подбор ноутбука — PROMETHEE</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Сервис подбора ноутбука</h1>
+    <p>Многокритериальное принятие решений методом PROMETHEE II — 7 критериев, настраиваемые веса</p>
+  </header>
+
+  <div class="layout">
+    <!-- Панель профиля и весов -->
+    <div>
+      <div class="card">
+        <h2>Профиль пользователя</h2>
+
+        <div class="field">
+          <label for="scenario">Сценарий использования</label>
+          <select id="scenario"></select>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="budget">Бюджет, руб.</label>
+            <input id="budget" type="number" min="0" step="1000" placeholder="без ограничения" />
+          </div>
+          <div class="field">
+            <label for="minRam">Мин. ОЗУ, ГБ</label>
+            <input id="minRam" type="number" min="0" step="1" placeholder="любой" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="minBattery">Мин. автономность, ч</label>
+            <input id="minBattery" type="number" min="0" step="0.5" placeholder="любая" />
+          </div>
+          <div class="field">
+            <label for="maxWeight">Макс. вес, кг</label>
+            <input id="maxWeight" type="number" min="0" step="0.1" placeholder="любой" />
+          </div>
+        </div>
+
+        <h3>Важность критериев</h3>
+        <div id="weights"></div>
+        <div class="button-row">
+          <button class="secondary" id="equalizeBtn" type="button">Сбросить к пресету</button>
+          <button class="secondary" id="equalWeightsBtn" type="button">Сделать равными</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <button id="evaluateBtn">Оценить ноутбуки</button>
+        <div class="error hidden" id="error"></div>
+      </div>
+
+      <div class="card">
+        <h2>Критерии и функции предпочтения</h2>
+        <div id="criteriaInfo" class="muted">загрузка…</div>
+      </div>
+    </div>
+
+    <!-- Результаты -->
+    <div>
+      <div class="card">
+        <h2>Рейтинг ноутбуков</h2>
+        <div class="muted" id="summary">Настройте профиль и нажмите «Оценить ноутбуки».</div>
+        <div id="ranking" style="margin-top:14px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

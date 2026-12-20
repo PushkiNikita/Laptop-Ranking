@@ -1,0 +1,14 @@
+# Нормализация переводов строк
+* text=auto eol=lf
+
+# Windows-батники должны сохранять CRLF
+*.bat text eol=crlf
+
+# Бинарные файлы
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.docx binary
+*.db binary
